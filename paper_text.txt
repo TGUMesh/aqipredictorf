@@ -1,0 +1,739 @@
+Digital Chemical Engineering 7 (2023) 100093
+Available online 16 March 2023
+2772-5081/© 2023 The Authors. Published by Elsevier Ltd on behalf of Institution of Chemical Engineers (IChemE). This is an open access article under the CC
+BY-NC-ND license ( http://creativecommons.org/licenses/by-nc-nd/4.0/ ).
+Contents lists available at ScienceDirect
+Digital Chemical Engineering
+journal homepage: www.elsevier.com/locate/dche
+Original article
+Air Quality Index prediction using machine learning for Ahmedabad city
+Nilesh N. Maltare , Safvan Vahora∗
+Government Engineering College, Modasa, 383315, Gujarat, India
+A R T I C L E I N F O
+Keywords:
+Air Quality Index
+Pollution
+Machine learning
+Support Vector Machine
+LSTM
+SARIMAA B S T R A C T
+Prediction of air pollution index may help in traffic routing and identifying serious pollutants. Modeling of the
+complex relationships between these variables by sophisticated methods in machine learning is a promising
+field. The objective of this work is to compare the various machine learning methods such as SARIMA, SVM
+and LSTM for the prediction of air quality index for Ahmedabad city of Gujarat, India. In this research, different
+preprocessing methods are used to manage the data before providing to the machine learning models. This
+study is carried out based on the data provided by the Central Pollution Control Board of India and it focuses
+on the support vector machine algorithm with RBF kernel model. So, that the results availed are comparatively
+better as compared to other kernels of the support vector machine models as well as SARIMA and LSTM models
+for Ahmedabad city.
+1. Introduction
+Today air pollution is a major issue in the world. Most of the cities
+are suffering from air pollution. There are many pollutants like CO,
+CO2, NO2, NO, SO2, NH3, Particulate Matter (PM 2.5, PM 10), O3,
+Acrolein, Asbestos, Benzene, CS2, Polycyclic Aromatic Hydrocarbons,
+Synthetic Vitreous Fibers and total Petroleum Hydrocarbons. Air pollu-
+tion monitoring has gained attention these days as it has a major impact
+on the health of humans as well as on the ecological balance. In India,
+industries are one of the major sources of air pollution, accounting
+for 51% of total pollution ( Express , 2019 ). The air pollutants index
+(PM2.5, NO2, SOx, O3 etc.) gives knowledge on how much industries
+are detrimental to the environment. Air Quality Index (AQI) category
+taken from Central Pollution Control Board, India ( Board , 2019 ) and
+its health effects are shown in Table 1. Industrial pollution leads to
+various respiratory and cardiovascular diseases. The study by Leong
+et al. (2020 ) indicates an increase in respiratory disease among workers
+and their families with an increase in concentration of PM2.5, NO2,
+and CO. Prolonged exposure of fine matter in particular particles, of
+less than 2.5 μm in diameter has been shown to increase the relative
+risk of cardiovascular disease by 1 to 3% ( Ejaz et al. , 2021 ). The risk
+of reproductive system diseases due to air pollution is investigated
+in the study by Li et al. (2022 ). The air pollutant (especially NO2)
+is increasing the risk of reproductive system diseases. In China and
+India itself WHO estimates that air pollution is responsible for almost
+seven million annual fatalities ( He et al. , 2020 ). There are number of
+diseases in humans which are directly related with the air pollution
+such as emphysema, asthma, other respiratory diseases, and chronic
+∗Corresponding author.
+E-mail addresses: nilesh.maltare@gecmodasa.org (N.N. Maltare), safvan465@gmail.com (S. Vahora).obstructive pulmonary disease. The air pollution is not only having an
+adverse impact on health, but is also affecting the economy severely.
+According to Zhao (2012 ), the overall economic impact of particulate
+matter pollution in 111 Chinese cities in 2004 was US$ 29.18 billion,
+which was less than the world bank’s projection. According to a 2007
+world bank assessment ( Bank , 2007 ), the yearly overall health cost as-
+sociated with air pollution in urban areas of China was estimated to be
+157 billion ¥using human capital approach. According to study ( Dong
+et al. , 2021 ) the GDP per capita growth rate will decrease by 0.05818
+percentage points if PM2.5 concentration rises by 1 percent.
+2. Related work
+The air pollution analysis is considered to be an important study for
+mapping the pollution level in different cities. The machine learning
+algorithms are widely used to predict, forecast and control pollution
+level. Three different machine learning algorithms are discussed as
+forecasting models for ground level ozone, nitrogen dioxide, and sulfur
+dioxide by Shaban et al. (2016 ). The support vector machine (SVM),
+M5P model tree and artificial neural network (ANN) are used to fore-
+cast pollution, the result shows that the best forecasting performance
+when different features are used in multivariate modeling with the
+M5P algorithm over other models. Real time sensor data of downtown
+Toronto, Canada is used by Wang et al. (2020 ) and they have applied
+Land Use Regression (LUR), Artificial Neural Network (ANN) and gradi-
+ent boost machine learning algorithm to forecast. The PM2.5 and Black
+Carbon (BC) were collected at GPS points using a microaethalometre
+https://doi.org/10.1016/j.dche.2023.100093
+Received 29 November 2022; Received in revised form 7 March 2023; Accepted 13 March 2023Digital Chemical Engineering 7 (2023) 100093
+2N.N. Maltare and S. Vahora
+Table 1
+India AQI categories and its effect (Central Pollution Control Board, New Delhi, 2020).
+API range Category Health effects
+0–50 Good Good air quality
+51–100 Satisfactory Low air pollution and no ill effects on health.
+101–200 Moderate Moderate pollution, Breathing discomfort to the
+people with lungs, asthma and heart diseases
+201–300 Poor Mild aggravation of symptoms among high-risk
+persons, like those with heart or lung disease.
+301–400 Very poor Significant aggravation of symptoms and
+decreased exercise tolerance in persons with
+heart or lung disease.
+401–500 or more Severe Severe aggravation of symptoms and endangers
+health
+(MicroAeth model AE51). The performance of LUR is observed to be
+better when the size of the dataset is small, while ANN and gradient
+boost algorithm gives better accuracy with increase in size of dataset.
+But the study by Chen et al. (2022) uses 3-dimensional variation ap-
+proach to integrate multi-source PM2.5 data from satellite and ground
+sensor data Wuhan, Xiang yang and Yichang (China). It claims better
+PM2.5 predictions by data assimilation and application of Weather
+Research and Forecasting model with Chemistry (WRF-Chem) (Grell
+et al., 2005). Six common pollutants (PM2.5, PM10, SO2, NO2, O3,
+and CO) and pollution levels are forecasted using an automated air
+quality forecasting method based on machine learning (Ke et al., 2022).
+The presented system is used to determine the best model with hy-
+perparameters values without any human interaction. A knowledge
+base encompassing the meteorological observed data, pollutant concen-
+trations, pollutant emissions, and model reanalysis data was used to
+assist the integration of five machine learning models and an ensemble
+model (Stacked Generalization) into the system. The combined air
+quality benchmark (CLAB) was established for Dallas County (Texas,
+USA) for average value of benzene, carbon monoxide, nitrogen dioxide,
+ozone, PM2.5, and sulfur dioxide by Wood (Wood, 2022). Different
+machine learning (ML) and deep learning (DL) algorithms predict CLAB
+from 2015 to 2020. Support vector regression (SVR) was observed as
+best in prediction of CLAB with RMSE of 0.0450 for 2019 data and
+Adaboost (ADA) with RMSE of 0.0493 for 2020 data of Dallas County.
+Masmoudi et al. (2020) proposed multi-target regression techniques
+for the simultaneous prediction of several air pollutant concentrations.
+It uses a combination of the multi-target regression method and the
+random forest paradigm. Multi-target Regression exploits correlation
+between target variables while Random Forest approach is considered
+better for a traditional single-target prediction task. The novel frame-
+work suggested named Ensemble of Regressor Chains-guided Feature
+Ranking (ERCFR) is applied on UCI dataset and managed to achieve
+𝑅2score of 0.872. The deep learning methods are also employed to
+predict various pollutants by number of researchers. The Long Short-
+Term Memory (LSTM) has been used in Li et al. (2017), Xayasouk et al.
+(2020), Zhao et al. (2019) and Liu et al. (2020) for forecasting the
+air quality index. LSTM has shown a quick convergence and reduce
+training cycle with good accuracy (Navares and Aznarte, 2020). Athira
+et al. use recurrent neural network (RNN), LSTM and Gated Recurrent
+Unit (GRU) for PM10 forecasting based on the time series from AirNet
+data (V. et al., 2018). Using different evaluation parameters such
+as mean squared error (MSE), root mean squared error (RMSE) and
+mean absolute percentage error (MAPE), authors concluded that the
+GRU unit performs better than RNN and LSTM unit in forecasting of
+PM10 on AirNet dataset (Zhao et al., 2018). The Aggregated Long
+Short-Term Memory (ALSTM) model which is extension of the LSTM
+model was proposed by Chang et al. (2020). In this proposed model,
+authors incorporated the stations for regional pollution sources, sur-
+rounding industrial regions, and local air quality monitoring stations.
+The combination of three LSTM models into a predictive model was
+used for early forecast based on information from adjacent industrialair quality stations and other sources of pollution in order to increase
+prediction accuracy. Nath et al. compared a deep learning method
+and statistical method for predicting PM 2.5 and PM 10 (Nath et al.,
+2021). The statistical model named as Holt–Winters performed better
+for evaluation measures such as RMSE and MSE based on the available
+limited data than deep learning methods. In Bekkar et al. (2021)
+deep learning algorithms like LSTM, Bi-directional LSTM, GRU, Bi-
+directional GRU, convolutional neural network (CNN), and a hybrid
+CNN-LSTM models were examined for predicting PM2.5 concentration.
+The hybrid CNN-LSTM multivariate technique works better in terms
+of predictive performance and allows for more accurate predictions
+than any of the classical models on UCI Machine Learning Repository.
+The Auto Regressive Integrated Moving Average (ARIMA) model is also
+used to predict air pollution (Gopu et al., 2021). It is a time series
+analysis model that predicts values based on historical data. The LSTM
+and ARIMA were compared for forecasting levels of pollution in Mani
+and Volety (2021). The LSTM was found to be far superior to ARIMA
+by producing least mean absolute error (MAE) and RMSE values in all
+the cases on Central Pollution Control Board (CPCB) dataset and data
+collected from a low-cost IoT hardware setup. Beijing’s AQI analysis
+and AQI forecast in the range from January 2019 to November 2021
+is presented in Liu and You (2022). It uses an hourly data of major air
+pollutants namely PM2.5, PM10, and O3 and average to generate daily
+data, for further analysis and prediction. The ARIMA and LSTM were
+used for short-term prediction of Beijing’s air quality data.
+The overall contribution of this research is described as below.
+•The AQI data of Ahmedabad city, Gujarat, India collected from
+SAFAR (System of Air Quality and Weather Forecasting And
+Research) (Ministry of Earth Science, Govt. of India.Indian Insti-
+tute of Tropical Meteorology, 2022) and CPCB (Central Pollution
+Control Board) (Board, 2019).
+•The characteristics of the dataset are analyzed, and data are
+selected to present effective model learning process.
+•Number of data-preprocessing methods are presented to remove
+the outliers, normalize the data as well as to manage the missing
+values of the AQI dataset of Ahmedabad city.
+•The overall proposed architecture is presented in Fig. 1.
+•The various machine learning methods such as SARIMA, SVM
+with different kernels and LSTM along with hyper parameter tun-
+ing are presented to train the machine model for AQI prediction
+of Ahmedabad city.
+•The comparative analysis of these machine learning models is
+presented, which shows the SVM with radial basis function (RBF)
+kernel provides better results for AQI prediction using with the
+help of evaluation measures such as R2 score and RMSE.
+3. Data and methods
+This section explains the approach used for prediction of AQI. The
+goal of this study is to use various methods like SARIMA, SVM andDigital Chemical Engineering 7 (2023) 100093
+3N.N. Maltare and S. Vahora
+Fig. 1. The overall architecture for AQI Prediction for Ahmedabad City.
+LSTM. The procedure includes the following steps: Input Dataset, pre-
+processing of a dataset, Feature selection,forecasting with ML technique
+and evaluation of performance. The overview of this study is depicted
+in Fig. 1.
+The detailed description of each stage of the proposed system is
+described as follows:
+3.1. Dataset description
+This study is carried out for the city of Ahmedabad (23.0225◦N,
+72.5714◦E), Gujarat from India. Ahmedabad is densely populated
+(Population: 8,450,228) and the largest industrial center of Western
+Region of India after Mumbai ( Corporation , 2020 ). The major indus-
+tries running in Ahmedabad are Textile, Chemical, Manufacturing and
+Pharma. Lekawada, Raikhad, and Bopal (Industrial areas of Ahmed-
+abad) had some of the highest AQI (AQI 300–400 μg/m3) in India,
+according to an analysis of SAFAR (System of Air Quality and Weather
+Forecasting and Research) data ( Ministry of Earth Science, Govt. of
+India.Indian Institute of Tropical Meteorology , 2022 ). The prediction
+and planning to control air pollution is required to handle the situation.
+The data is collected from various stations of Ahmedabad city through
+central pollution control board and SAFAR presented in Table 2.
+The dataset is collected for the duration of January 2015, to January
+2021. It is observed from 7 different air quality monitoring stations of
+Ahmedabad ( Board , 2019 ). The calculation of AQI in India according to
+updated CPCB air quality criteria uses 12 pollutant indices. CPCB noti-
+fied updated National Ambient Air Quality Standards ( Central Pollution
+Control Board, New Delhi , 2020 ) which includes pollutants PM10,
+PM2.5, NO2, SO2, CO, O3, NH3, Pb, Ni, As, Benzo(a)pyrene, and
+Benzene. The Actual air pollution concentration (Xi) for every pollutant
+is normalized in form of sub-index (Ii). Table 3 gives formula of PM10Table 2
+List of AQI station of Ahmedabad city.
+Sr no. Station
+1 Raikhad, Ahmedabad - IITM
+2 Raikhad - SAFAR
+3 Navrangpura - SAFAR
+4 Phase-4 GIDC, Vatva - GPCB
+5 Pirana - SAFAR
+6 Maninagar, Ahmedabad - GPCB
+Fig. 2. Time series for Ahmedabad Daily AQI.
+index (IPM10) for various ranges of PM10 Concentration (ConcPM10.5)
+in air.
+The function F combines sub-indices of every individual pollutant
+for AQI calculation. For the AQI, a maximum operator system has been
+adopted which is free from ambiguity and eclipsing, as shown below:
+𝐴𝑄𝐼=𝑀𝑎𝑥(𝐼PM2.5,𝐼PM10,…,𝐼NH3) (1)
+The availability of either I PM2.5 or I PM10 index is mandatory. It is
+also necessary that at least 3 indices must be available. Fig. 2 presents
+time series for Ahmedabad Daily AQI data.
+3.2. Data preprocessing
+Pre-processing contributes in transforming the data into an efficient
+input format that will be fed to the model. The different pre-processing
+methods used in this research work are elaborated in this section.
+3.2.1. Feature selection
+The various pollutant indices CO, NO2, SO2, PM2.5/PM10, O3, NH3
+and Pb are used for AQI calculation in India. In the past three years, for
+the city of Ahmedabad, the exploratory data analysis reveals harmful
+levels of CO, O3 and PM2.5 and it causes health hazards as stated
+by Shah and Patel (2021 ). The dataset provided by CPCB, India contains
+number of null values and noisy information (i.e. 4681 out of 29531
+records). The records for Benzene, Toluene and Xylene (BTX) are not
+considered for analysis. The availability of CO, O3 and PM2.5 index
+is better than PM10, SO2 and NO2 index in the dataset. Hence, CO,
+PM2.5 and O3 index happen to be the key features for AQI prediction
+of Ahmedabad city.
+3.2.2. Outlier processing
+The Z-score is one of the most important methods for identifying
+outliers. A data point’s Z-score simply indicates how many standard
+deviations it is from the mean ( Curtis et al. , 2016 ). The threshold value
+for the Z-score can be established to determine whether to designate a
+point as an outlier in the overall scheme of things. The outliers can
+promote modeling error and it could affect the outcomes of the model.
+The Z-Score represents the standard deviation of the real value from
+the mean value.
+𝑧=(𝑥−𝜇)∕𝜎 (2)
+Where𝑥is the raw score, 𝜇is the population mean, and 𝜎is the
+population standard deviation.
+Fig. 3 presents the AQI data of Ahmedabad city before outlier
+processing and Fig. 4 presents the AQI data after removal of the outlier
+using Z-score outlier removal.Digital Chemical Engineering 7 (2023) 100093
+4N.N. Maltare and S. Vahora
+Table 3
+PM10 index calculation.
+PM 10 concentration range ( μg/m3) PM10 index formula
+ConcPM10 <= 100 IPM10 = ConcPM10.5
+ConcPM10 > 100 and ConcPM10 <= 250 IPM10 = 100 + (ConcPM10 −100) * 100/150
+ConcPM10 > 250 and ConcPM10 <= 350 IPM10 = 200 + (ConcPM10 −250)
+ConcPM10 > 350 and ConcPM10 <= 430 IPM10 = 300 + (ConcPM10 −350) * (100/80)
+ConcPM10 > 430 IPM10 = 400 + (ConcPM10 −430) * (100/80)
+Fig. 3. AQI data before outlier removal.
+Fig. 4. AQI data after outlier removal.
+3.2.3. Missing value handling
+There are lots of missing values in present in the dataset of Ahmed-
+abad city. Deleting all rows having invalid or missing values can
+result in information loss, which would result in imprecise output ( Em-
+manuel et al. , 2021 ). Multiple imputation and maximum likelihood
+methods ( Graham , 2009 ) are generally used to replace missing values
+with anticipated values. In this research, mean imputation is used for
+replacing the missing value. The mean substitution method replaces
+the variable mean score for missing information. However, a season-
+specific mean value is used in place of a Null value observed in that
+season only. The time series of Ahmedabad dataset is shown in Fig. 5
+after applying the mean imputation.
+3.3. Machine learning models
+When considering modeling of air quality, it is challenging to fore-
+cast with required accuracy using environment quality model. For
+Fig. 5. Time series for Ahmedabad Hourly AQI (After Mean Imputation).
+Ahmedabad city it is difficult to create a model efficiently for the
+dynamic behavior of environmental data, particularly when chemical,
+physical, and/or meteorological data is included for analysis. In order
+to construct and develop AQI prediction model effectively, three dis-
+tinct models named as SARIMA, SVM, and LSTM are examined in this
+research.
+3.3.1. SARIMA
+The ARIMA (Auto Regressive Integrated Moving Average) ( Chernick
+et al. , 1994 ; Kumar and Goyal , 2011 ) refers to a class of models that
+uses a time series’ previous values specifically, its own lags and lagged
+prediction errors to explain the time series to predict future values. The
+ARIMA equation has two components AR (Auto Regression) and MA
+(Moving Average). The predicted value is estimated based on linear
+combination lags of Y and Lagged forecast errors.
+𝑌𝑡=𝛼+𝛽1𝑌𝑡−1+𝛽2𝑌𝑡−2+⋯.+𝛽𝑝𝑌𝑡−𝑝+𝜖𝑡+𝜙1𝜖𝑡−1+
+𝜙2𝜖𝑡−2+⋯.+𝜙𝑞𝜖𝑡−𝑞 (3)
+where𝑌𝑡is observed value of 𝑌at time𝑡,𝛼,𝛽are coefficients and 𝜖
+is error, p is the order (number of time lags) of the AR model, d is the
+degree of differencing and q is the order of the MA model.
+The SARIMA (Seasonal ARIMA) ( Dubey et al. , 2021 ) is useful in
+situations where a time series shows a seasonal variation. The model
+of SARIMA can be represented by the notations (p, d, q) (P, D, Q)s of
+an autoregressive notation (P), seasonal moving average notation (Q)
+and order of difference (D) of seasonal part of the ARIMA model sea-
+sonal ( Box et al. , 2008 ). The length of the seasonal period is indicated
+by the subscripted letter ‘‘s’’. The SARIMA can be represented as
+𝜙𝑝(𝐵)𝛷𝑃(𝐵𝑆)(1−𝐵)𝑑(1−𝐵𝑆)𝐷𝑍𝑡=𝜃𝑞(𝐵)𝛩𝑄(𝐵𝑆)𝑎𝑡 (4)
+The ordinary autoregressive regressive component 𝜙𝑝(𝐵)
+𝜙𝑝(𝐵)=1−𝜙1𝐵−𝜙2𝐵2−⋯....𝜙𝑝𝐵𝑝(5)
+The ordinary moving average component 𝜃𝑞(𝐵)
+𝜃𝑞(𝐵)=1+𝜃1𝐵+𝜃2𝐵2+⋯....𝜃𝑞𝐵𝑞(6)
+The seasonal autoregressive component 𝛷𝑃(𝐵𝑆)
+𝛷𝑃(𝐵𝑆)=1−𝛷1𝐵−𝛷2𝐵2𝑆−⋯....𝛷𝑃𝐵𝑃𝑆(7)
+The seasonal moving average component 𝛩𝑄(𝐵𝑆)
+𝛩𝑄(𝐵𝑆)=1+𝛩1𝐵+𝛩2𝐵2𝑆+⋯....𝛩𝑄𝐵𝑄𝑆(8)
+where B is the backshift operator, d and D is the non-seasonal and
+seasonal order of differences. The ordinary autoregressive and movingDigital Chemical Engineering 7 (2023) 100093
+5N.N. Maltare and S. Vahora
+average components are represented by polynomials 𝜙𝑝(𝐵)and𝜃𝑞(𝐵)
+of orders p and q. The seasonal autoregressive and moving average
+components are 𝛷𝑃(𝐵𝑆)and𝛩𝑄(𝐵𝑆), where P and Q are their orders.
+3.3.2. Support Vector Machine (SVM)
+One more broadly used machine learning algorithm is SVM (Shalev-
+Shwartz and Ben-David, 2014). SVM has undergone a remarkable
+amount of development since Chervonenkis (2013) first introduced
+it. Support Vector Machines are supervised learning models and the
+learning algorithms for regression and classification. SVM regression
+algorithms are commonly referred to as Support Vector Regression
+(SVR). The straight line needed to fit the data is referred to as the
+hyperplane in Support Vector Regression. It also works on linearly non
+separable data by mapping those data into higher order of dimension
+with the help of different kernel functions named as Radial Basis
+Function (RBF), Gaussian, Polynomial, etc. SVM has shown state-of-
+the-art results on different complex situation which are not linearly
+separable. The number of researchers that have used SVM for the
+prediction of air pollution (Leong et al., 2020; Ke et al., 2022; Espinosa
+et al., 2022; Balogun and Tella, 2022).
+3.3.3. Long Short-Term Memory (LSTM)
+The forecasting model has been developed using Long Short-Term
+Memory (LSTM) Recurrent Neural Network (RNN) model architec-
+ture (Li et al., 2017). The LSTM RNN layers are composed of LSTM units
+as its building components (Vahora and Chauhan, 2019). The cell state,
+which retains the data carried by the LSTM unit, is the key component
+of an LSTM unit. The LSTM unit is controlled by gates, which allow it to
+add or remove information from its cell state. Additionally, the LSTM
+unit has a hidden state that keeps track of previous information about
+the observed sequence. The forget gate, input gate, and output gate are
+the three gates that make up the LSTM unit. Here, forget gate selects
+which portion of the cell state should be removed based on the current
+input, hidden state, and forget gate weights. The input gate calculates
+the amount of a new input to be added to the cell state using the input
+gate weights, hidden state, and current input. By using the output gate
+weights, hidden state, and current input, the output gate determines
+how the cell state will affect the current output.
+3.4. Parameter evaluation and model selection
+In this study, R2 Score, Mean Squared Error, and Root Mean
+Squared Error (RMSE) metrics have been used. These validation metrics
+are used to determine whether regression models are accurate or
+misleading.
+Mean absolute error (MAE). A measure of errors between paired obser-
+vations is called mean absolute error (MAE) (Sammut, Claude Webb,
+2010). The larger MAE is the larger the error. The error is the difference
+between predicted value ( ̂𝑌𝑖), actual value ( 𝑌𝑖) and n is total number of
+observation.
+𝑀𝐴𝐸=∑𝑛
+𝑖=1|||𝑌𝑖−̂𝑌𝑖|||
+𝑛(9)
+Root mean square error (RMSE). The measure of how well a regression
+line fits the data points is called RMSE (Nevitt and Hancock, 2000).
+RMSE can alternatively be thought of as the residuals’ standard devia-
+tion. The square root of the mean of the squares of the errors is used to
+calculate RMSE of projected values for time t of the dependent variable
+𝑌𝑡in a regression using variables observed over 𝑇periods.
+𝑅𝑀𝑆𝐸=√∑𝑇
+𝑡=1(̂𝑌𝑡−𝑌𝑡)2
+𝑇(10)Table 4
+ADF test results on Ahmedabad AQI time series.
+Test statistic 0.880849
+𝑝-value 0.992835
+# Lags used 11.00
+Number of observations used 55.00
+Critical value (1%) −3.555273
+Critical value (5%) −2.915731
+Critical value (10%) −2.59567
+Table 5
+White noise test on Ahmedabad AQI time series after differencing.
+Difference X-squared p-value
+6 periods 5.96 9.013 × 10−7
+12 periods 1.47 5.069 × 10−20
+𝑅2score. The𝑅2Score (Chicco et al., 2021) measures the proportion
+of variance in situation when independent variables determine the
+dependent variable. The coefficient of determination ( 𝑅2Score) is more
+accurate and informative and does not suffer from the interpretabil-
+ity issues. The percentage of the variation in the dependent variable
+that can be predicted from the independent variable is known as the
+coefficient of determination, denoted as 𝑅2or𝑟2and pronounced ‘‘R
+squared’’. The equation for 𝑅2is given as
+𝑅2=1−sum squared regression (SSR)
+total sum of squares (SST),𝑅2=1−∑𝑚
+𝑖=1(𝑌𝑖−̂𝑌𝑖)2
+∑𝑚
+𝑖=1(𝑌𝑖−̄𝑌)2(11)
+Wherê𝑌𝑖is the predicted 𝑖th value,𝑌𝑖element is the actual 𝑖th value
+and̄𝑌is mean of actual values and m is total number of observations.
+3.5. Experimental result analysis and discussion
+The experimental results evaluated using three different machine
+learning algorithms are discussed and comparative analysis is also
+presented in this section .
+3.5.1. SARIMA
+The stage wise results of the SARIMA model for AQI prediction are
+presented in this section.
+Statistical test. Seasonality and trends of Ahmedabad daily AQI (Jan-
+uary 1, 2015 to January 1, 2021) are plotted in Fig. 6. It presents that
+earlier in 2015 the AQI value is higher and AQI fluctuated throughout
+the year. During and after the COVID 19 saturation the AQI value is
+decreasing. The Augmented Dickey–Fuller (ADF) test has been applied
+on AQI time series dataset. The results of ADF test on original series
+are presented in Table 4.
+The𝑝-value is less than the significance level of 0.05. It confirms
+that the series is not a stationary time series. The first order differen-
+tiation time series is presented in Fig. 7 for AQI of Ahmedabad city.
+Autocorrelation function and partial autocorrelation function plot. There
+is seasonality in time series. The first-order difference series is analyzed
+(Annual seasonality lag =12 period). The comparative analysis of ADF
+tests of first order difference series with 6 period lag and 12 period lag
+is provided in Table 5.
+The results depict that the time series after the first order dif-
+ferentiation (lag=12) is not purely random white noise series and
+subsequent analysis is required to be performed. The abbreviations ACF
+and PACF stand for autocorrelation function and partial autocorrelation
+function, respectively. By analyzing two graphs shown by ACF plot
+and PACF plot are displayed in Fig. 8 and Fig. 9 respectively, it is
+determined that which model will be best. Using autocorrelation a
+time series is calculated and plotted. When the partial autocorrelation
+represents a correlation between the two variables, the other terms
+present intervening lags of the model.Digital Chemical Engineering 7 (2023) 100093
+6N.N. Maltare and S. Vahora
+Fig. 6. Seasonality and Trends in Ahmedabad AQI Time Series.
+Fig. 7. Time series for Ahmedabad Hourly AQI after First Order Difference.
+Fig. 8. ACF Plot of Ahmedabad AQI dataset after first order differencing.
+Test SARIMA with different learning parameters. The identification and
+order determination of the ARIMA model is intriguing because the
+autocorrelation coefficient and the order of the partial autocorrelation
+coefficient of the model after the first-order differentiation are not
+Fig. 9. PACF Plot of Ahmedabad AQI dataset after first order differencing.
+Table 6
+SARIMA model fitting results.
+SARIMA model with parameters AIC value
+SARIMA(0, 1, 0) ×(0, 1, 2, 12)12 466.826469
+SARIMA(0, 1, 1) ×(0, 1, 1, 12)12 440.0162864
+SARIMA(0, 1, 2) ×(2, 1, 0, 12)12 428.5295059
+SARIMA(0, 1, 3) ×(2, 1, 0, 12)12 427.9682407
+SARIMA(1, 1, 3) ×(2, 1, 0, 12)12 430.4331466
+SARIMA(2, 1, 2) ×(2, 1, 0, 12)12 430.6727208
+clear. Therefore, by setting different values of ordinary components of
+ARIMA(p,q,d) and seasonal components(P,Q,D) are examined. Number
+of results from all the experimental statistics with lower AIC value
+(Akaike information criterion) using SARIMA model is presented in
+Table 6. By using extensive experimental analysis, the results present
+that model SARIMA (0, 1, 3)x(2, 1, 0, 12)12 provides least AIC Value.
+AIC evaluates the fitting of the model on the new data rather than
+present data. The lower AIC value is indicating better fitting of the
+model (Kletting and Glatting, 2009).Digital Chemical Engineering 7 (2023) 100093
+7N.N. Maltare and S. Vahora
+Table 7
+Analysis of results different kernel function of SVM for AQI prediction.
+Evaluation parameters Linear RBF kernel function C = 5000
+(regularization constant)Polynomial C = 1,
+Degree = 1
+Coefficient of determination ( 𝑅2) 0.96896094 0.998940471 0.978843972
+Mean Squared Error (MSE) 716.100557 24.44433401 488.0897022
+Root Mean Squared Error (RMSE) 26.7600553 4.944121157 22.09275225
+Fig. 10. Splitting data into Train and Test Set.
+Fig. 11. Comparison of predicted values using SARIMA model versus actual values.
+AQI prediction. The Seasonal ARIMA (0, 1, 3)x(2, 1, 0, 12)12 is used
+to predict AQI from 01-01-2019. The splitting of data into train and
+test set is shown in Fig. 10. The comparison of predicted values using
+SARIMA model and actual values is represented in Fig. 11. There are
+some fluctuations in AQI values due to low accuracy in prediction.
+However, the result of the proposed model is better in terms of the
+evaluation parameters MAE =18.67 and RMSE =29.71 compared to the
+results presented in Liu and You (2022 ).
+3.5.2. SVM
+The support vector regression model transforms linearly separable
+data into high dimensional space using kernel functions ( Dun et al. ,
+2020 ). In order to analyze the behavior of the data and performance of
+the different SVM kernel function on these data, the predicted value of
+each kernel function is analyzed. The outcome of the three different
+kernel functions of the SVM model linear, RBF and polynomial is
+presented in Table 7.
+3.5.3. LSTM
+Moreover, the LSTM RNN model has shown state-of-the-art results
+in AQI prediction ( Seng et al. , 2021 ), due to long range dependency
+of the dataset. The precise model is adopted, which was developed
+and trained having two layers as 1. LSTM layer with 256 cell along
+with Relu activation function and 2. Dense layer with one neuron along
+with linear activation function. The other parameters of the proposed
+model are batch size is 64, learning rate is 0.001 and Adam optimizer.
+Fig. 12 presents the train loss and test loss over 500 epochs using on
+this configuration. The overall results of the LSTM model are presented
+in Table 8.
+Figs. 13 and 14 offer a comparative analysis of the various models,
+including SARIMA, SVM with different kernel functions, and LSTM.Table 8
+Result analysis of LSTM model for AQI prediction.
+Evaluation parameters LSTM model
+Coefficient of determination ( 𝑅2) 0.951236947
+Mean Squared Error (MSE) 656.6232392
+Root Mean Squared Error (RMSE) 25.62466076
+Fig. 12. Loss function curve on AQI prediction of Ahmedabad city.
+Fig. 13. Comparative analysis of R2 score of different models.
+As compared to other SVM kernels, LSTM, and SARIMA models, SVM
+with RBF keener provides superior results ( Vogel and Meghana , 2021 ;
+Anyanwu et al. , 2023 ).
+4. Conclusion
+In this study, an efficient model for the air quality index prediction
+is presented using the air quality dataset for Ahmedabad provided
+by SAFAR and CPCB. The different pre-processing methods are used
+for improved data representation such as outlier removal, data nor-
+malization, feature selection and missing value management. Three
+different machine learning models—SARIMA, SVM with various kernel
+functions, and LSTM with various hyper parameter tuning—have been
+investigated in this study to produce an effective predictive model.Digital Chemical Engineering 7 (2023) 100093
+8N.N. Maltare and S. Vahora
+Fig. 14. Comparative analysis of RMSE score of different models.
+When predicting the AQI data for Ahmedabad city, the SVM with RBF
+kernel outperformed other models and various SVM model modifica-
+tions on the multiple assessment metrics known as R2 score and RMSE.
+The proposed model can be investigated in the future for the prediction
+of AQI data in various geographic regions, such as city- or state-level
+analysis. It can also be expanded to forecast other pollution indices at
+different levels.
+Declaration of competing interest
+The authors declare that they have no known competing finan-
+cial interests or personal relationships that could have appeared to
+influence the work reported in this paper.
+Acknowledgment
+We thank the Central Pollution Control Board (CPCB), New Delhi,
+for providing hourly pollutant concentration data. We would like to
+thank Professor Binita A. Vyas for her assistance with the linguistic
+review.
+References
+Anyanwu, G.O., Nwakanma, C.I., Lee, J.-M., Kim, D.-S., 2023. RBF-SVM kernel-based
+model for detecting DDoS attacks in SDN integrated vehicular network. Ad Hoc
+Netw. 140, 103026. http://dx.doi.org/10.1016/j.adhoc.2022.103026 , URL: https:
+//www.sciencedirect.com/science/article/pii/S1570870522001986 .
+Balogun, A.-L., Tella, A., 2022. Modelling and investigating the impacts of climatic
+variables on ozone concentration in Malaysia using correlation analysis with
+random forest, decision tree regression, linear regression, and support vector
+regression. Chemosphere 299, 134250. http://dx.doi.org/10.1016/j.chemosphere.
+2022.134250 .
+Bank, W., 2007. Cost of Pollution in China: Economic Estimates of Physical Damages.
+World Bank, Washington, DC.
+Bekkar, A., Hssina, B., Douzi, S., Douzi, K., 2021. Air-pollution prediction in smart city,
+deep learning approach. J. Big Data 8 (1), http://dx.doi.org/10.1186/s40537-021-
+00548-1 .
+Board, C.P.C., 2019. National air quality monitoring programme (NAMP). URL: https:
+//cpcb.nic.in .
+Box, G.E.P., Jenkins, G.M., Reinsel, G.C., 2008. Time Series Analysis. Wiley, http:
+//dx.doi.org/10.1002/9781118619193 .
+Central Pollution Control Board, New Delhi, I., 2020. Air Quality Status and Trend in
+India.Parivesh Newsletter, Vol. 4, No. 3.
+Chang, Y.-S., Chiao, H.-T., Abimannan, S., Huang, Y.-P., Tsai, Y.-T., Lin, K.-M., 2020.
+An LSTM-based aggregated model for air pollution forecasting. Atmos. Pollut. Res.
+11 (8), 1451–1463. http://dx.doi.org/10.1016/j.apr.2020.05.015 .
+Chen, L., Mao, F., Hong, J., Zang, L., Chen, J., Zhang, Y., Gan, Y., Gong, W., Xu, H.,
+2022. Improving PM2.5 predictions during COVID-19 lockdown by assimilating
+multi-source observations and adjusting emissions. Environ. Pollut. 297, 118783.
+http://dx.doi.org/10.1016/j.envpol.2021.118783 .
+Chernick, M., Bowerman, B.L., O’Connell, R.T., 1994. Forecasting and time series: An
+applied approach. Amer. Statist. 48 (4), 347. http://dx.doi.org/10.2307/2684848 .Chervonenkis, A.Y., 2013. Early history of support vector machines. In: Empirical
+Inference. Springer Berlin Heidelberg, pp. 13–20. http://dx.doi.org/10.1007/978-
+3-642-41136-6_3 .
+Chicco, D., Warrens, M.J., Jurman, G., 2021. The coefficient of determination R-squared
+is more informative than SMAPE, MAE, MAPE, MSE and RMSE in regression
+analysis evaluation. PeerJ. Comput. Sci. 7, e623.
+Corporation, A.M., 2020. Demographics: Ahmedabad municipal corporation. URL: https:
+//ahmedabadcity.gov.in . 11 July 2020.
+Curtis, A., Smith, T., Ziganshin, B., Elefteriades, J., 2016. The mystery of the Z-score.
+AORTA 04 (04), 124–130. http://dx.doi.org/10.12945/j.aorta.2016.16.014 .
+Dong, D., Xu, B., Shen, N., He, Q., 2021. The adverse impact of air pollution on
+China’s economic growth. Sustainability 13 (16), 9056. http://dx.doi.org/10.3390/
+su13169056 .
+Dubey, A.K., Kumar, A., García-Díaz, V., Sharma, A.K., Kanhaiya, K., 2021. Study and
+analysis of SARIMA and LSTM in forecasting time series data. Sustain. Energy
+Technol. Assess. 47, 101474. http://dx.doi.org/10.1016/j.seta.2021.101474 .
+Dun, M., Xu, Z., Chen, Y., Wu, L., 2020. Short-term air quality prediction based on
+fractional grey linear regression and support vector machine. Math. Probl. Eng.
+2020, 1–13. http://dx.doi.org/10.1155/2020/8914501 .
+Ejaz, A., Malik, A.O., Lopez-Candales, A., 2021. Ambient air pollution and cardio-
+vascular disease: learnt from the COVID-19 pandemic. Postgrad. Med. 1–2. http:
+//dx.doi.org/10.1080/00325481.2021.1921504 .
+Emmanuel, T., Maupong, T., Mpoeleng, D., Semong, T., Mphago, B., Tabona, O.,
+2021. A survey on missing data in machine learning. J. Big Data 8 (1), http:
+//dx.doi.org/10.1186/s40537-021-00516-9 .
+Espinosa, R., Jiménez, F., Palma, J., 2022. Multi-objective evolutionary spatio-temporal
+forecasting of air pollution. Future Gener. Comput. Syst. 136, 15–33. http://dx.doi.
+org/10.1016/j.future.2022.05.020 .
+Express, I., 2019. Want govt to build 1600 km green wall along Aravalli. 24 December
+2019.
+Gopu, P., Panda, R.R., Nagwani, N.K., 2021. Time series analysis using ARIMA model
+for air pollution prediction in hyderabad city of India. In: Advances in Intelligent
+Systems and Computing. Springer, Singapore, pp. 47–56. http://dx.doi.org/10.
+1007/978-981-33-6912-2_5 .
+Graham, J.W., 2009. Missing data analysis: Making it work in the real world.
+Ann. Rev. Psychol. 60 (1), 549–576. http://dx.doi.org/10.1146/annurev.psych.58.
+110405.085530 .
+Grell, G.A., Peckham, S.E., Schmitz, R., McKeen, S.A., Frost, G., Skamarock, W.C.,
+Eder, B., 2005. Fully coupled ‘‘online’’ chemistry within the WRF model. Atmos.
+Environ. 39 (37), 6957–6975. http://dx.doi.org/10.1016/j.atmosenv.2005.04.027 .
+He, G., Pan, Y., Tanaka, T., 2020. The short-term impacts of COVID-19 lockdown on
+urban air pollution in China. Nat. Sustain. 3 (12), 1005–1011. http://dx.doi.org/
+10.1038/s41893-020-0581-y .
+Ke, H., Gong, S., He, J., Zhang, L., Cui, B., Wang, Y., Mo, J., Zhou, Y., Zhang, H.,
+2022. Development and application of an automated air quality forecasting system
+based on machine learning. Sci. Total Environ. 806, 151204. http://dx.doi.org/10.
+1016/j.scitotenv.2021.151204 .
+Kletting, P., Glatting, G., 2009. Model selection for time-activity curves: the corrected
+Akaike information criterion and the F-test. Z. Medizinische Physik 19 (3), 200–206.
+Kumar, A., Goyal, P., 2011. Forecasting of daily air quality index in Delhi. Sci. Total
+Environ. 409 (24), 5517–5523. http://dx.doi.org/10.1016/j.scitotenv.2011.08.069 .
+Leong, W., Kelani, R., Ahmad, Z., 2020. Prediction of air pollution index (API)
+using support vector machine (SVM). J. Environ. Chem. Eng. 8 (3), 103208.
+http://dx.doi.org/10.1016/j.jece.2019.103208 .
+Li, Y., Du, J., Lin, S., He, H., Jia, R., Liu, W., 2022. Air pollution increased risk of
+reproductive system diseases: a 5-year outcome analysis of different pollutants in
+different seasons, ages, and genders. Environ. Sci. Pollut. Res. 29 (5), 7312–7321.
+http://dx.doi.org/10.1007/s11356-021-16238-7 .
+Li, X., Peng, L., Yao, X., Cui, S., Hu, Y., You, C., Chi, T., 2017. Long short-
+term memory neural network for air pollutant concentration predictions: Method
+development and evaluation. Environ. Pollut. 231, 997–1004. http://dx.doi.org/10.
+1016/j.envpol.2017.08.114 .
+Liu, B., Guo, X., Lai, M., Wang, Q., 2020. Air pollutant concentration forecasting using
+long short-term memory based on wavelet transform and information gain: A case
+study of Beijing. In: Yáñez-Márquez, C. (Ed.), Comput. Intell. Neurosci. 2020, 1–12.
+http://dx.doi.org/10.1155/2020/8834699 .
+Liu, T., You, S., 2022. Analysis and forecast of Beijing’s air quality index based on
+ARIMA model and neural network model. Atmosphere 13 (4), 512. http://dx.doi.
+org/10.3390/atmos13040512 .
+Mani, G., Volety, R., 2021. A comparative analysis of LSTM and ARIMA for en-
+hanced real-time air pollutant levels forecasting using sensor fusion with ground
+station data. In: Akhloufi, M. (Ed.), Cogent Eng. 8 (1), http://dx.doi.org/10.1080/
+23311916.2021.1936886 .
+Masmoudi, S., Elghazel, H., Taieb, D., Yazar, O., Kallel, A., 2020. A machine-learning
+framework for predicting multiple air pollutants’ concentrations via multi-target
+regression and feature selection. Sci. Total Environ. 715, 136991. http://dx.doi.
+org/10.1016/j.scitotenv.2020.136991 .
+Ministry of Earth Science, Govt. of India.Indian Institute of Tropical Meteorology, P.,
+2022. SAFAR-India (system of air quality and weather forecasting and research).
+URL: http://safar.tropmet.res.in/ .Digital Chemical Engineering 7 (2023) 100093
+9N.N. Maltare and S. Vahora
+Nath, P., Saha, P., Middya, A.I., Roy, S., 2021. Long-term time-series pollution forecast
+using statistical and deep learning methods. Neural Comput. Appl. 33 (19),
+12551–12570. http://dx.doi.org/10.1007/s00521-021-05901-2 .
+Navares, R., Aznarte, J.L., 2020. Predicting air quality with deep learning LSTM:
+Towards comprehensive models. Ecol. Inform. 55, 101019. http://dx.doi.org/10.
+1016/j.ecoinf.2019.101019 .
+Nevitt, J., Hancock, G.R., 2000. Improving the root mean square error of approximation
+for nonnormal conditions in structural equation modeling. J. Exp. Educ. 68 (3),
+251–268. http://dx.doi.org/10.1080/00220970009600095 .
+Sammut, Claude Webb, G.I., 2010. Mean squared error. In: Sammut, Claude and
+Webb, G.I. (Ed.), Encyclopedia of Machine Learning. Springer US, Boston, MA,
+p. 653. http://dx.doi.org/10.1007/978-0-387-30164-8_528 .
+Seng, D., Zhang, Q., Zhang, X., Chen, G., Chen, X., 2021. Spatiotemporal prediction of
+air quality based on LSTM neural network. Alex. Eng. J. 60 (2).
+Shaban, K.B., Kadri, A., Rezk, E., 2016. Urban air pollution monitoring system with
+forecasting models. IEEE Sensors J. 16 (8), 2598–2606. http://dx.doi.org/10.1109/
+jsen.2016.2514378 .
+Shah, D.P., Patel, D.P., 2021. A comparison between national air quality index, india
+and composite air quality index for Ahmedabad, India. Environ. Chall. 5, 100356.
+http://dx.doi.org/10.1016/j.envc.2021.100356 .
+Shalev-Shwartz, S., Ben-David, S., 2014. Understanding Machine Learning. Cambridge
+University Press, http://dx.doi.org/10.1017/cbo9781107298019 .
+V., A., P., G., R., V., P., S.K., 2018. DeepAirNet: Applying recurrent networks for air
+quality prediction. Procedia Comput. Sci. 132, 1394–1403. http://dx.doi.org/10.
+1016/j.procs.2018.05.068 .
+Vahora, S.A., Chauhan, N.C., 2019. Deep neural network model for group activity
+recognition using contextual relationship. Eng. Sci. Technol. Int. J. 22 (1), 47–54.
+http://dx.doi.org/10.1016/j.jestch.2018.08.010 .
+Vogel, I., Meghana, M., 2021. Profiling hate speech spreaders on Twitter: SVM vs.
+Bi-LSTM. In: CLEF (Working Notes). pp. 2193–2200.
+Wang, A., Xu, J., Tu, R., Saleh, M., Hatzopoulou, M., 2020. Potential of machine
+learning for prediction of traffic related air pollution. Transp. Res. D Transp.
+Environ. 88, 102599. http://dx.doi.org/10.1016/j.trd.2020.102599 .
+Wood, D.A., 2022. Local integrated air quality predictions from meteorology (2015
+to 2020) with machine and deep learning assisted by data mining. Sustain. Anal.
+Model. 2, 100002. http://dx.doi.org/10.1016/j.samod.2021.100002 .Xayasouk, T., Lee, H., Lee, G., 2020. Air pollution prediction using long short-term
+memory (LSTM) and deep autoencoder (DAE) models. Sustainability 12 (6), 2570.
+http://dx.doi.org/10.3390/su12062570 .
+Zhao, W., 2012. Health Risks and Economic Loss on Urban Citizens Caused by Air
+Pollution. Shanghai Jiao Tong University, Shanghai.
+Zhao, J., Deng, F., Cai, Y., Chen, J., 2019. Long short-term memory - Fully connected
+(LSTM-FC) neural network for PM2.5 concentration prediction. Chemosphere 220,
+486–492. http://dx.doi.org/10.1016/j.chemosphere.2018.12.128 .
+Zhao, S., Yuan, X., Xiao, D., Zhang, J., Li, Z., 2018. AirNet: a machine learning dataset
+for air quality forecasting. URL: https://openreview.net/forum?id=SkymMAxAb .
+Dr. Nilesh Maltare has received his PhD in Computer En-
+gineering from Gujarat Technological University in Ahmed-
+abad, India, in 2020. He is currently employed as an
+Assistant Professor in the Department of Information Tech-
+nology at the Government Engineering College in Modasa,
+Gujarat, India. He has 16 years of teaching experience as
+well as 10 years of research experience. In his research field,
+he has published two patents and more than ten research
+papers in refereed journals and conferences. His research
+interests include the Internet of Things, Machine Learning,
+and Parallel Processing.
+Dr. Safvan Vahora is working as an Assistant Professor at
+Government Engineering College, Modasa. His research is
+at the intersection of Computer Vision, Machine Learning,
+Deep Learning, Medical Imaging and Image Processing. He
+has delivered number of invited talks at various workshops
+and training programs. He has over 20 research articles
+published in prestigious journals/conferences, as well as one
+Indian patent. He has performed the roles of a reviewer,
+editorial board member, and program committee member
+at a number of international journals and conferences.
